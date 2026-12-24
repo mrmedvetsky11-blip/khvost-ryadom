@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e9">
+  <title>Хвост рядом — демо прогулки</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/symbol.svg" alt="" width="56" height="47">
+    Хвост рядом
+  </div>
+  <div class="district"><i data-icon="pin"></i>Тихие Липы <span class="demo">Демо</span></div>
+  <div class="actions">
+    <button id="reset" class="quiet" aria-label="Сбросить демо" title="Сбросить демо"><i data-icon="reset"></i><span>Сбросить демо</span></button>
+    <button class="primary" id="add" aria-label="Добавить отметку"><i data-icon="plus"></i>Добавить<span> отметку</span></button>
+  </div>
+</header>
+<main>
+  <section class="planner" aria-labelledby="heading">
+    <div class="preferences">
+      <h1 id="heading">План прогулки</h1>
+      <fieldset>
+        <legend class="sr">Цель прогулки</legend>
+        <div id="goals" class="choices">
+          <label><input name="goal" type="radio" value="meet" checked><img src="assets/icon-meet.svg" alt="">Найти компанию</label>
+          <label><input name="goal" type="radio" value="avoid"><img src="assets/icon-bypass.svg" alt="">Обойти зоны</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Размер собаки</legend>
+        <div class="choices" id="sizes">
+          <label><input name="size" type="radio" value="all" checked>Все</label>
+          <label><input name="size" type="radio" value="s">Маленькая</label>
+          <label><input name="size" type="radio" value="m">Средняя</label>
+          <label><input name="size" type="radio" value="l">Большая</label>
+        </div>
+      </fieldset>
+      <div class="freshness">
+        <label for="fresh">Когда видели</label>
+        <div class="select clock"><i data-icon="clock"></i><select id="fresh">
+          <option value="15">За 15 минут</option><option value="30">За 30 минут</option>
+          <option value="60" selected>За час</option><option value="180">За 3 часа</option>
+        </select></div>
+      </div>
+    </div>
+    <div class="comparison" tabindex="-1">
+      <div id="priority" role="status" hidden>
+        <button id="pick"><i data-icon="bypass"></i>Выбрать место для обхода<i data-icon="chevron"></i></button>
+        <div id="target" hidden>
+          <div><strong></strong><small></small></div>
+          <button id="clear" aria-label="Снять выбор места" title="Снять выбор места"><i data-icon="x"></i></button>
+        </div>
+        <div id="loss" hidden><span></span> <button id="restore" class="link"></button></div>
+      </div>
+      <p id="reason" aria-live="polite" aria-atomic="true"></p>
+      <div class="row"><h2>Маршруты</h2><button id="how" class="link">Как считаем<i data-icon="info"></i></button></div>
+      <div class="endpoints"><b>А</b> Площадь <i data-icon="arrow"></i> <b>Б</b> Липовый мост</div>
+      <fieldset>
+        <legend class="sr">Показать маршрут на карте</legend>
+        <div id="routes"></div>
+      </fieldset>
+      <button class="link" id="auto" hidden>Вернуть автоматический выбор</button>
+      <p id="consent">Наблюдение не означает согласия на встречу.</p>
+    </div>
+    <footer id="local" role="status"></footer>
+  </section>
+  <section class="map" aria-label="Карта вымышленного района Тихие Липы">
+    <div class="drawing">
+    <div id="scene">
+      <svg id="atlas" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="pins"></div>
+    </div>
+    <button class="float" id="list"><i data-icon="layers"></i><span></span><i data-icon="chevron"></i></button>
+    <div class="controls">
+      <div class="float">
+        <button aria-label="Приблизить" title="Приблизить" id="plus"><i data-icon="plus"></i></button>
+        <button aria-label="Отдалить" title="Отдалить" id="minus"><i data-icon="minus"></i></button>
+      </div>
+      <button class="float" aria-label="Показать оба маршрута целиком" title="Показать оба маршрута целиком" id="fit"><i data-icon="fit"></i></button>
+    </div>
+    <div class="float" id="key" aria-label="Давность наблюдений"></div>
+    <span class="fiction">Данные вымышлены</span>
+    <span id="scale">100 м</span>
+    </div>
+    <div class="notice"><i data-icon="info"></i><p>Отметки показывают прошлые наблюдения. Собака могла уйти. Отсутствие отметок не означает, что путь свободен или безопасен.</p></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<dialog aria-labelledby="title">
+  <div class="row dialog-head"><h2 id="title"></h2><button class="quiet" id="close" aria-label="Закрыть"><i data-icon="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<noscript>Для работы прототипа включите JavaScript в браузере.</noscript>
+</body>
+</html>
